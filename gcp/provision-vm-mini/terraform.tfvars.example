@@ -57,7 +57,7 @@ allowed_sip_cidr = ["0.0.0.0/0"]    # SIP/RTP access
 # Public jambonz images from drachtio-cpaas project
 # ------------------------------------------------------------------------------
 
-mini_image = "projects/drachtio-cpaas/global/images/jambonz-mini-v11-1-17-debian-12-amd64-20261207193335"
+mini_image = "projects/drachtio-cpaas/global/images/jambonz-mini-v11-1-22-debian-12-amd64-20261217015438"
 
 # ------------------------------------------------------------------------------
 # MACHINE TYPE CONFIGURATION
