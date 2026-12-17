@@ -1,10 +1,11 @@
 #!/bin/bash
 # Query DNSMadeEasy API for DNS records
-# Usage: ./query_dme.sh [domain]
+# Usage: DNSMADEEASY_API_KEY=... DNSMADEEASY_SECRET=... ./query_dme.sh [domain]
 
-# Configuration from config.yaml
-API_KEY="eea056b8-f2ae-46c1-aa91-435b0e689306"
-SECRET="81e9d72f-0280-40a8-bded-6dc252f39102"
+# Credentials come from the environment (the same names configure-portal.py uses).
+# Never hardcode them here: this repository is public.
+API_KEY="${DNSMADEEASY_API_KEY:?set DNSMADEEASY_API_KEY}"
+SECRET="${DNSMADEEASY_SECRET:?set DNSMADEEASY_SECRET}"
 API_URL="https://api.dnsmadeeasy.com/V2.0"
 
 # Domain to query (default: jambonz.io)
