@@ -2,9 +2,17 @@
 # Query DNSMadeEasy API for DNS records
 # Usage: ./query_dme.sh [domain]
 
-# Configuration from config.yaml
-API_KEY="eea056b8-f2ae-46c1-aa91-435b0e689306"
-SECRET="81e9d72f-0280-40a8-bded-6dc252f39102"
+# Credentials: DNSMADEEASY_API_KEY / DNSMADEEASY_SECRET from the environment,
+# else api_key / secret from the dns: section of config.yaml (gitignored).
+# Never put them in this file: the repository is public.
+CONFIG="$(dirname "$0")/config.yaml"
+dns_conf() { awk -v k="$1" '/^dns:/{f=1; next} /^[^ #]/{f=0} f && $1 == k":" {print $2; exit}' "$CONFIG" 2>/dev/null | tr -d '"'; }
+API_KEY="${DNSMADEEASY_API_KEY:-$(dns_conf api_key)}"
+SECRET="${DNSMADEEASY_SECRET:-$(dns_conf secret)}"
+if [ -z "$API_KEY" ] || [ -z "$SECRET" ]; then
+    echo "Set DNSMADEEASY_API_KEY and DNSMADEEASY_SECRET, or dns.api_key and dns.secret in $CONFIG" >&2
+    exit 1
+fi
 API_URL="https://api.dnsmadeeasy.com/V2.0"
 
 # Domain to query (default: jambonz.io)
