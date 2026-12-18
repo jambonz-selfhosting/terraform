@@ -63,12 +63,12 @@ allowed_rtp_cidr  = ["0.0.0.0/0"]    # RTP media access
 # Public jambonz images from drachtio-cpaas project
 # ------------------------------------------------------------------------------
 
-sip_image            = "projects/drachtio-cpaas/global/images/jambonz-sip-v11-1-22-debian-12-amd64-20261217015447"
-rtp_image            = "projects/drachtio-cpaas/global/images/jambonz-rtp-v11-1-22-debian-12-amd64-20261217015450"
-web_image            = "projects/drachtio-cpaas/global/images/jambonz-web-v11-1-22-debian-12-amd64-20261217015453"
-monitoring_image     = "projects/drachtio-cpaas/global/images/jambonz-monitoring-v11-1-22-debian-12-amd64-20261217015456"
-feature_server_image = "projects/drachtio-cpaas/global/images/jambonz-fs-v11-1-22-debian-12-amd64-20261217015441"
-recording_image      = "projects/drachtio-cpaas/global/images/jambonz-recording-v11-1-22-debian-12-amd64-20261217015502"
+sip_image            = "projects/drachtio-cpaas/global/images/jambonz-sip-v11-1-23-debian-12-amd64-20261218141053"
+rtp_image            = "projects/drachtio-cpaas/global/images/jambonz-rtp-v11-1-23-debian-12-amd64-20261218141055"
+web_image            = "projects/drachtio-cpaas/global/images/jambonz-web-v11-1-23-debian-12-amd64-20261218141057"
+monitoring_image     = "projects/drachtio-cpaas/global/images/jambonz-monitoring-v11-1-23-debian-12-amd64-20261218141059"
+feature_server_image = "projects/drachtio-cpaas/global/images/jambonz-fs-v11-1-23-debian-12-amd64-20261218141049"
+recording_image      = "projects/drachtio-cpaas/global/images/jambonz-recording-v11-1-23-debian-12-amd64-20261218141103"
 
 # ------------------------------------------------------------------------------
 # MACHINE TYPE CONFIGURATION
