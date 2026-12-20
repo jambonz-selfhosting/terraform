@@ -26,7 +26,7 @@ def set_terraform_env_vars(provider: str, config: Dict[str, Any]) -> Dict[str, s
     Set environment variables for terraform based on provider and config.
 
     Args:
-        provider: Cloud provider name (exoscale, azure, gcp, aws)
+        provider: Cloud provider name (azure, gcp, aws)
         config: Configuration dictionary from config.yaml
 
     Returns:
@@ -40,21 +40,7 @@ def set_terraform_env_vars(provider: str, config: Dict[str, Any]) -> Dict[str, s
 
     env_vars = {}
 
-    if provider == 'exoscale':
-        api_key = provider_config.get('api_key')
-        api_secret = provider_config.get('api_secret')
-
-        if not api_key or not api_secret:
-            raise TerraformError(
-                f"Exoscale credentials not found in config. "
-                f"Please set terraform.exoscale.api_key and terraform.exoscale.api_secret"
-            )
-
-        env_vars['EXOSCALE_API_KEY'] = api_key
-        env_vars['EXOSCALE_API_SECRET'] = api_secret
-        logger.debug("Set EXOSCALE_API_KEY and EXOSCALE_API_SECRET from config")
-
-    elif provider == 'azure':
+    if provider == 'azure':
         for key in ['subscription_id', 'tenant_id', 'client_id', 'client_secret']:
             value = provider_config.get(key)
             if value:
@@ -284,16 +270,16 @@ def extract_provider_variant(terraform_dir: str) -> tuple[str, str]:
     Extract provider and variant from terraform directory path.
 
     Args:
-        terraform_dir: Path like ./exoscale/provision-vm-medium
+        terraform_dir: Path like ./azure/provision-vm-medium
 
     Returns:
-        Tuple of (provider, variant) e.g., ("exoscale", "provision-vm-medium")
+        Tuple of (provider, variant) e.g., ("azure", "provision-vm-medium")
     """
     path = Path(terraform_dir).resolve()
     parts = path.parts
 
     # Find indices - look for known providers
-    known_providers = ['exoscale', 'azure', 'gcp', 'aws']
+    known_providers = ['azure', 'gcp', 'aws']
 
     provider = None
     variant = None

@@ -202,16 +202,7 @@ service_checks:
     azure:
       command: "sudo cloud-init status"
       success_indicator: "status: done"
-    exoscale:
-      command: "sudo cloud-init status"
-      success_indicator: "status: done"
     aws:
-      command: "sudo cloud-init status"
-      success_indicator: "status: done"
-    oci:
-      command: "sudo cloud-init status"
-      success_indicator: "status: done"
-    hetzner:
       command: "sudo cloud-init status"
       success_indicator: "status: done"
 

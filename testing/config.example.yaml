@@ -12,9 +12,6 @@ ssh:
 # Terraform/Cloud Provider Credentials
 # These will be set as environment variables before running terraform
 terraform:
-  #exoscale:
-  #  api_key: ${EXOSCALE_API_KEY}
-  #  api_secret: ${EXOSCALE_API_SECRET}
   # azure:
   #   subscription_id: ${AZURE_SUBSCRIPTION_ID}
   #   tenant_id: ${AZURE_TENANT_ID}
