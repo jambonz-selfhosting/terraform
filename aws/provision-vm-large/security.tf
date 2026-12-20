@@ -203,7 +203,7 @@ resource "aws_security_group" "sbc_rtp" {
   ingress {
     description = "rtpengine DTMF"
     from_port   = 22223
-    to_port     = 22233
+    to_port     = 22242
     protocol    = "udp"
     cidr_blocks = [var.vpc_cidr]
   }
