@@ -157,6 +157,16 @@ resource "aws_security_group" "sbc_sip" {
     cidr_blocks = [var.vpc_cidr]
   }
 
+  # DTMF events from the rtpengine sidecar on the RTP servers
+  # (inbound uses 22224-22232, outbound 22234-22242)
+  ingress {
+    description = "DTMF events from rtpengine-sidecar"
+    from_port   = 22224
+    to_port     = 22242
+    protocol    = "udp"
+    cidr_blocks = [var.vpc_cidr]
+  }
+
   egress {
     from_port   = 0
     to_port     = 0
@@ -203,7 +213,7 @@ resource "aws_security_group" "sbc_rtp" {
   ingress {
     description = "rtpengine DTMF"
     from_port   = 22223
-    to_port     = 22242
+    to_port     = 22223
     protocol    = "udp"
     cidr_blocks = [var.vpc_cidr]
   }
