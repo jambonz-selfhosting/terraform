@@ -348,6 +348,23 @@ resource "oci_core_network_security_group_security_rule" "sip_sip_wss" {
   }
 }
 
+# DTMF events from the rtpengine sidecar on the RTP servers
+# (inbound uses 22224-22232, outbound 22234-22242)
+resource "oci_core_network_security_group_security_rule" "sip_dtmf" {
+  network_security_group_id = oci_core_network_security_group.sip.id
+  direction                 = "INGRESS"
+  protocol                  = "17"
+  source                    = var.vcn_cidr
+  source_type               = "CIDR_BLOCK"
+  description               = "DTMF events from rtpengine-sidecar"
+  udp_options {
+    destination_port_range {
+      min = 22224
+      max = 22242
+    }
+  }
+}
+
 # ------------------------------------------------------------------------------
 # RTP NSG (rtpengine only)
 # ------------------------------------------------------------------------------

@@ -173,7 +173,7 @@ resource "aws_security_group" "sbc" {
   ingress {
     description = "DTMF events"
     from_port   = 22224
-    to_port     = 22233
+    to_port     = 22242
     protocol    = "udp"
     cidr_blocks = [var.vpc_cidr]
   }
