@@ -76,10 +76,10 @@ allowed_sbc_cidr  = ["0.0.0.0/0"]
 # ------------------------------------------------------------------------------
 
 # Public jambonz images from drachtio-cpaas project
-feature_server_image = "projects/drachtio-cpaas/global/images/jambonz-fs-v11-1-23-debian-12-arm64-20261218141107"
-sbc_image            = "projects/drachtio-cpaas/global/images/jambonz-sip-rtp-v11-1-23-debian-12-arm64-20261218141109"
-web_monitoring_image = "projects/drachtio-cpaas/global/images/jambonz-web-monitoring-v11-1-23-debian-12-arm64-20261218142728"
-recording_image      = "projects/drachtio-cpaas/global/images/jambonz-recording-v11-1-23-debian-12-arm64-20261218142730"
+feature_server_image = "projects/drachtio-cpaas/global/images/jambonz-fs-v11-1-27-debian-12-arm64-20261223144150"
+sbc_image            = "projects/drachtio-cpaas/global/images/jambonz-sip-rtp-v11-1-27-debian-12-arm64-20261223144152"
+web_monitoring_image = "projects/drachtio-cpaas/global/images/jambonz-web-monitoring-v11-1-27-debian-12-arm64-20261223151003"
+recording_image      = "projects/drachtio-cpaas/global/images/jambonz-recording-v11-1-27-debian-12-arm64-20261223151005"
 
 # ------------------------------------------------------------------------------
 # MACHINE TYPE CONFIGURATION
