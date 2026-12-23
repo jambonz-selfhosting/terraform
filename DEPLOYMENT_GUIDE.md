@@ -1,6 +1,6 @@
 # Jambonz Terraform Deployment Guide
 
-Complete guide for deploying and configuring Jambonz on GCP, Azure, or Exoscale.
+Complete guide for deploying and configuring Jambonz on AWS, GCP, or Azure.
 
 ---
 
@@ -15,7 +15,6 @@ Complete guide for deploying and configuring Jambonz on GCP, Azure, or Exoscale.
      export GOOGLE_APPLICATION_CREDENTIALS="$HOME/.config/gcloud/application_default_credentials.json"
      ```
    - Azure: `az login`
-   - Exoscale: Configure credentials
 3. **Python 3.7+** with dependencies installed:
    ```bash
    cd testing
@@ -83,7 +82,6 @@ This will:
 Choose your cloud provider directory:
 - `gcp/provision-vm-medium` - Google Cloud Platform
 - `azure/provision-vm-medium` - Microsoft Azure
-- `exoscale/provision-vm-medium` - Exoscale
 
 Edit `terraform.tfvars` to customize:
 - Domain name (e.g., `gcp.jambonz.io`)
@@ -300,14 +298,14 @@ After successful post-installation:
 - Wait 5-10 minutes for cloud-init to finish
 - SSH to VM and check status manually:
   - GCP: `sudo systemctl status google-startup-scripts.service`
-  - Azure/Exoscale: `sudo cloud-init status`
+  - Azure: `sudo cloud-init status`
 
 **PM2 services not running:**
 - SSH to VM and check: `pm2 list`
 - View logs: `pm2 logs`
 - Check startup script logs:
   - GCP: `sudo journalctl -u google-startup-scripts -n 100`
-  - Azure/Exoscale: `sudo cat /var/log/cloud-init-output.log`
+  - Azure: `sudo cat /var/log/cloud-init-output.log`
 
 ### post_install.py Fails
 

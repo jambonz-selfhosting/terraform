@@ -42,10 +42,6 @@ __pycache__/
 
 CLAUDE.md
 
-# Exoscale internal scripts (not for end users)
-exoscale/upload-to-sos.sh
-exoscale/test-ssh-key/
-
 # Planning docs (not for end users)
 ovhcloud-terraform-plan.md
 

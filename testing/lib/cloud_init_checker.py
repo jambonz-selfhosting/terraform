@@ -111,7 +111,7 @@ def verify_cloud_init(
         ssh_config: SSH configuration dict
         jump_host: Optional jump host for private instances
         role: Instance role name (for logging)
-        provider: Cloud provider (gcp, aws, azure, exoscale, etc.)
+        provider: Cloud provider (gcp, aws, azure)
 
     Returns:
         Tuple of (success: bool, message: str)
@@ -518,7 +518,7 @@ def verify_instance(
         jump_host: Optional jump host for private instances
         expected_services: Optional list of expected PM2 service names
         expected_systemd_services: Optional list of expected systemd service names
-        provider: Cloud provider (gcp, aws, azure, exoscale, etc.)
+        provider: Cloud provider (gcp, aws, azure)
 
     Returns:
         Dictionary with verification results: {
