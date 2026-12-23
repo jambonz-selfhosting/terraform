@@ -321,7 +321,7 @@ locals {
       { name = "SIP-TCP-VNet", priority = 1007, access = "Allow", protocol = "Tcp", ports = "5060", source = var.vpc_cidr },
       { name = "SIP-UDP-VNet", priority = 1008, access = "Allow", protocol = "Udp", ports = "5060", source = var.vpc_cidr },
       { name = "RTPEngine-NG", priority = 1009, access = "Allow", protocol = "Udp", ports = "22222-22223", source = var.vpc_cidr },
-      { name = "DTMF-Events", priority = 1010, access = "Allow", protocol = "Udp", ports = "22224-22233", source = var.vpc_cidr },
+      { name = "DTMF-Events", priority = 1010, access = "Allow", protocol = "Udp", ports = "22224-22242", source = var.vpc_cidr },
       { name = "RTPEngine-WS", priority = 1011, access = "Allow", protocol = "Tcp", ports = "8080", source = var.vpc_cidr },
       { name = "Prometheus", priority = 1012, access = "Allow", protocol = "Tcp", ports = "9090", source = var.vpc_cidr },
     ]
