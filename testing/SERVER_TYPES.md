@@ -122,7 +122,7 @@ Expected: Service listed and shows `online` status
   - Contains "Main PID:"
   - Contains "status=0/SUCCESS" or "Deactivated successfully"
 
-**Azure/Exoscale/AWS:**
+**Azure/AWS:**
 - Command: `sudo cloud-init status`
 - Success indicator: Contains "status: done"
 
@@ -195,5 +195,5 @@ server_types:
 - **Maintainable**: Update services in one place
 - **Flexible**: Easy to add new server types
 - **Extensible**: Support multiple deployment sizes
-- **Provider-agnostic**: Works with GCP, Azure, AWS, Exoscale
+- **Provider-agnostic**: Works with GCP, Azure, AWS
 - **Documentation**: Central reference for all expected services

@@ -41,8 +41,8 @@ from ssh_helper import SSHError
 )
 @click.option(
     '--provider',
-    type=click.Choice(['gcp', 'aws', 'azure', 'exoscale', 'digitalocean'], case_sensitive=False),
-    default='exoscale',
+    type=click.Choice(['gcp', 'aws', 'azure'], case_sensitive=False),
+    default='aws',
     help='Cloud provider (affects which startup mechanism to check)'
 )
 @click.option(

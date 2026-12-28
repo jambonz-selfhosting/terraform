@@ -10,7 +10,7 @@ This framework provides:
 - **Lifecycle Management**: Deploy → Test → Track → Cleanup workflow
 - **Real-time Logging**: Monitor test progress with `tail -f`
 - **State Tracking**: Track all artifacts for easy cleanup
-- **Multi-provider Support**: Works with Exoscale, Azure, GCP, AWS
+- **Multi-provider Support**: Works with Azure, GCP, AWS
 
 ## Phase 1: Cloud-Init Verification (Current)
 
@@ -62,7 +62,7 @@ If you've already run `terraform apply` manually:
 
 ```bash
 python test_cloud_init.py \\
-  --terraform-dir ../exoscale/provision-vm-medium \\
+  --terraform-dir ../azure/provision-vm-medium \\
   --config config.yaml
 ```
 
@@ -72,7 +72,7 @@ Let the script run `terraform apply` then test:
 
 ```bash
 python test_cloud_init.py \\
-  --terraform-dir ../exoscale/provision-vm-medium \\
+  --terraform-dir ../azure/provision-vm-medium \\
   --config config.yaml \\
   --deploy
 ```
@@ -83,7 +83,7 @@ Automatically cleanup if all tests pass:
 
 ```bash
 python test_cloud_init.py \\
-  --terraform-dir ../exoscale/provision-vm-medium \\
+  --terraform-dir ../azure/provision-vm-medium \\
   --config config.yaml \\
   --deploy \\
   --cleanup-on-success
@@ -103,10 +103,10 @@ After testing, cleanup all artifacts:
 
 ```bash
 # Cleanup artifacts only (leave infrastructure running)
-python cleanup_deployment.py --state-file .test-state-exoscale-medium-20260119-123456.yaml
+python cleanup_deployment.py --state-file .test-state-azure-medium-20260119-123456.yaml
 
 # Cleanup artifacts AND destroy terraform infrastructure
-python cleanup_deployment.py --state-file .test-state-exoscale-medium-20260119-123456.yaml --destroy-terraform
+python cleanup_deployment.py --state-file .test-state-azure-medium-20260119-123456.yaml --destroy-terraform
 ```
 
 ### 6. List Active Deployments
@@ -123,7 +123,7 @@ Active Test Deployments:
 
 Deployment ID                        Timestamp            Provider     Status     Cleanup Command
 ────────────────────────────────────────────────────────────────────────────────────────────────────
-exoscale-medium-20260119-150000     2026-01-19 15:00:00  exoscale     ✓ success  cleanup_deployment.py --state-file .test-state-exoscale-medium-20260119-150000.yaml
+azure-medium-20260119-150000     2026-01-19 15:00:00  azure     ✓ success  cleanup_deployment.py --state-file .test-state-azure-medium-20260119-150000.yaml
 azure-mini-20260119-140000          2026-01-19 14:00:00  azure        ✗ failed   cleanup_deployment.py --state-file .test-state-azure-mini-20260119-140000.yaml
 
 Total: 2 deployment(s)
@@ -135,21 +135,21 @@ Total: 2 deployment(s)
 
 ```bash
 # You've already run terraform apply manually
-cd exoscale/provision-vm-medium
+cd azure/provision-vm-medium
 terraform apply -var-file=test.tfvars -auto-approve
 
 # Now test it
 cd ../../testing
-python test_cloud_init.py --terraform-dir ../exoscale/provision-vm-medium
+python test_cloud_init.py --terraform-dir ../azure/provision-vm-medium
 
 # Output:
 # ==============================================================
 # Jambonz Cloud-Init Verification Test
 # ==============================================================
 #
-# Provider: exoscale
+# Provider: azure
 # Variant: provision-vm-medium
-# Terraform directory: ../exoscale/provision-vm-medium
+# Terraform directory: ../azure/provision-vm-medium
 #
 # [Discovery Phase]
 # Reading terraform outputs...
@@ -185,13 +185,13 @@ python test_cloud_init.py --terraform-dir ../exoscale/provision-vm-medium
 #   Failed: 0
 #   Duration: 42.3 seconds
 #
-# State file: .test-state-exoscale-medium-20260119-150000.yaml
+# State file: .test-state-azure-medium-20260119-150000.yaml
 # Log file: ./test-cloud-init.log
 #
 # Deployment left running.
 #
 # To cleanup this deployment later, run:
-#   python cleanup_deployment.py --state-file .test-state-exoscale-medium-20260119-150000.yaml
+#   python cleanup_deployment.py --state-file .test-state-azure-medium-20260119-150000.yaml
 ```
 
 ### Example 2: Full Lifecycle (Deploy → Test → Cleanup)
@@ -219,7 +219,7 @@ cd testing
 for variant in provision-vm-mini provision-vm-medium; do
   echo "Testing $variant..."
   python test_cloud_init.py \\
-    --terraform-dir ../exoscale/$variant \\
+    --terraform-dir ../azure/$variant \\
     --config config.yaml \\
     --deploy \\
     --cleanup-on-success
@@ -235,10 +235,10 @@ done
 
 ```bash
 python test_cloud_init.py \\
-  --terraform-dir ../exoscale/provision-vm-medium \\
+  --terraform-dir ../azure/provision-vm-medium \\
   --config config.yaml \\
   --deploy \\
-  --var-file ../exoscale/provision-vm-medium/test.tfvars
+  --var-file ../azure/provision-vm-medium/test.tfvars
 ```
 
 ## Command Reference
@@ -348,21 +348,21 @@ Each test run creates a state file that tracks all information about the deploym
 
 **File naming:** `.test-state-<provider>-<variant>-<timestamp>.yaml`
 
-**Example:** `.test-state-exoscale-medium-20260119-150000.yaml`
+**Example:** `.test-state-azure-medium-20260119-150000.yaml`
 
 **Structure:**
 ```yaml
-deployment_id: exoscale-medium-20260119-150000
+deployment_id: azure-medium-20260119-150000
 timestamp: 2026-01-19T15:00:00Z
-terraform_dir: /path/to/terraform/exoscale/provision-vm-medium
-provider: exoscale
+terraform_dir: /path/to/terraform/azure/provision-vm-medium
+provider: azure
 variant: provision-vm-medium
 
 terraform:
   applied_by_script: true  # Was terraform apply run by the script?
   outputs:
-    portal_url: exoscale.jambonz.io
-    api_url: https://api.exoscale.jambonz.io
+    portal_url: azure.jambonz.io
+    api_url: https://api.azure.jambonz.io
     # ... all terraform outputs
 
 artifacts:

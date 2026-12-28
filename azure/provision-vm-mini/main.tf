@@ -1,5 +1,4 @@
 # Terraform configuration for jambonz mini deployment on Azure
-# Equivalent to the Exoscale provision-vm-mini deployment
 
 terraform {
   required_version = ">= 1.0"

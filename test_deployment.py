@@ -129,8 +129,7 @@ def detect_provider(terraform_dir: Path) -> str:
     dir_name = terraform_dir.resolve().parent.name.lower()
 
     providers = {
-        'gcp': 'gcp', 'aws': 'aws', 'azure': 'azure',
-        'exoscale': 'exoscale', 'oci': 'oci', 'hetzner': 'hetzner'
+        'gcp': 'gcp', 'aws': 'aws', 'azure': 'azure'
     }
     for key, value in providers.items():
         if key in dir_name:

@@ -9,7 +9,7 @@ Located in: `terraform/test_deployment.py`
 
 Runs immediately after `terraform apply` to verify:
 - ✅ SSH connectivity to all VMs
-- ✅ Startup scripts completed (provider-aware: GCP, Azure, AWS, Exoscale)
+- ✅ Startup scripts completed (provider-aware: GCP, Azure, AWS)
 - ✅ Systemd services running (configurable per server type)
 - ✅ PM2 processes online (configurable per server type)
 
@@ -93,7 +93,7 @@ python ../../post_install.py --email admin@example.com
 
 1. **Provider-Aware Startup Script Verification**
    - GCP support (google-startup-scripts.service)
-   - Falls back to cloud-init for other providers (AWS, Azure, Exoscale)
+   - Falls back to cloud-init for other providers (AWS, Azure)
    - Works with both public and private instances (via jump host)
 
 2. **Standalone Test Script for Startup Scripts**
@@ -254,10 +254,10 @@ python test_dns.py delete --subdomain gcp
 ### Scenario 4: Test Different Providers
 
 ```bash
-# Test Exoscale deployment
+# Test Azure deployment
 python test_startup_scripts.py \\
   --host 185.19.28.42 \\
-  --provider exoscale
+  --provider azure
 
 # Test Azure deployment
 python test_startup_scripts.py \\

@@ -173,10 +173,10 @@ python test_dns.py create \
 ### Scenario 3: Test different cloud provider
 
 ```bash
-# For Exoscale
+# For Azure
 python test_startup_scripts.py \
   --host 185.19.28.42 \
-  --provider exoscale \
+  --provider azure \
   --config config.yaml
 
 # For Azure

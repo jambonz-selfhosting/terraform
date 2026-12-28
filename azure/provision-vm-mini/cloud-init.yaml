@@ -1,6 +1,5 @@
 #cloud-config
 # Cloud-init configuration for jambonz mini on Azure
-# This is the equivalent of the Exoscale cloud-init script
 
 package_update: false
 package_upgrade: false

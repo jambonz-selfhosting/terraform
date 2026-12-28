@@ -8,18 +8,18 @@ and all PM2 services are running.
 Usage:
     # Test existing deployment:
     python test_cloud_init.py \\
-        --terraform-dir ../exoscale/provision-vm-medium \\
+        --terraform-dir ../azure/provision-vm-medium \\
         --config config.yaml
 
     # Deploy + test:
     python test_cloud_init.py \\
-        --terraform-dir ../exoscale/provision-vm-medium \\
+        --terraform-dir ../azure/provision-vm-medium \\
         --config config.yaml \\
         --deploy
 
     # Deploy + test + auto-cleanup on success:
     python test_cloud_init.py \\
-        --terraform-dir ../exoscale/provision-vm-medium \\
+        --terraform-dir ../azure/provision-vm-medium \\
         --config config.yaml \\
         --deploy \\
         --cleanup-on-success
@@ -106,7 +106,7 @@ def get_expected_services_for_role(role: str, server_types: dict) -> tuple:
     '--terraform-dir',
     required=True,
     type=click.Path(exists=True),
-    help='Path to terraform directory (e.g., ../exoscale/provision-vm-medium)'
+    help='Path to terraform directory (e.g., ../azure/provision-vm-medium)'
 )
 @click.option(
     '--config',

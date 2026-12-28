@@ -26,7 +26,7 @@ def create_deployment_state(
 
     Args:
         terraform_dir: Path to terraform directory
-        provider: Cloud provider (e.g., "exoscale", "azure")
+        provider: Cloud provider (e.g., "azure", "gcp")
         variant: Deployment variant (e.g., "provision-vm-medium")
         applied_by_script: Whether terraform was applied by the script
 

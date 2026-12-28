@@ -15,7 +15,7 @@ Each phase of the Jambonz deployment testing can be tested independently. This a
 
 **Purpose:** Verify that cloud-init or provider-specific startup scripts completed successfully on instances.
 
-**Supports:** GCP (google-startup-scripts), AWS/Azure/Exoscale (cloud-init)
+**Supports:** GCP (google-startup-scripts), AWS/Azure (cloud-init)
 
 #### Usage Examples:
 
@@ -44,7 +44,7 @@ python test_startup_scripts.py \\
 
 - `--host`: Instance IP/hostname (can specify multiple times)
 - `--jump-host`: Jump host for private instances
-- `--provider`: Cloud provider (gcp, aws, azure, exoscale)
+- `--provider`: Cloud provider (gcp, aws, azure)
 - `--config`: Config file path (default: config.yaml)
 - `--role`: Instance role name for logging
 
